@@ -1,4 +1,4 @@
-const ASSET_V = 2; // bump this whenever an image file is replaced, to bust browser cache
+const ASSET_V = 5; // bump this whenever an image file is replaced, to bust browser cache
 const v = (src) => `${src}?v=${ASSET_V}`;
 
 const works = [
@@ -252,6 +252,150 @@ function renderWork(w) {
   `;
 }
 
+function frontispieceHotspots() {
+  const items = [
+    { top: 6, left: 50, align: 'center', text: 'Job 41:24 (Vulgate) — “no power on earth compares to him”' },
+    { top: 16, left: 47, align: 'center', text: 'Crown — sovereign authority' },
+    { top: 28, left: 17, align: 'left', text: 'Sword — power to command and punish' },
+    { top: 23, left: 78, align: 'right', text: 'Crozier — authority over the church' },
+    { top: 20, left: 50, align: 'center', text: 'Hundreds of citizens, one body' },
+    { top: 46, left: 50, align: 'center', text: 'The peace his power secures' },
+    { top: 55, left: 10, align: 'left', text: 'Castle — fortress of civil power' },
+    { top: 55, left: 90, align: 'right', text: 'Church — seat of spiritual power' },
+    { top: 64, left: 10, align: 'left', text: 'Crown — civil rule' },
+    { top: 64, left: 90, align: 'right', text: 'Mitre — church authority' },
+    { top: 73, left: 10, align: 'left', text: 'Cannon — weapon of war' },
+    { top: 73, left: 90, align: 'right', text: 'Thunderbolts — excommunication' },
+    { top: 82, left: 10, align: 'left', text: 'Trophy of arms — civil combat' },
+    { top: 82, left: 90, align: 'right', text: 'Dilemma & syllogism — the church’s arguments' },
+    { top: 91, left: 10, align: 'left', text: 'Two armies clash — civil war' },
+    { top: 91, left: 90, align: 'right', text: 'Church council — ecclesiastical court' }
+  ];
+  return items.map((it) => {
+    const transform = it.align === 'left' ? 'translateY(-50%)'
+      : it.align === 'right' ? 'translate(-100%, -50%)'
+      : 'translate(-50%, -50%)';
+    return `<span class="frontispiece-annot" data-x="${it.left}" data-y="${it.top}" data-tf="${transform}" style="top:${it.top}%; left:${it.left}%; transform:${transform};">${it.text}</span>`;
+  }).join('');
+}
+
+const research = {
+  'brown-mural': {
+    tag: 'Augmented Reality',
+    title: 'Brown v. Board of Education Mural',
+    body1: "An augmented-reality layer built directly on top of a mural commemorating Brown v. Board of Education — anchored to its real-world location, so a visitor's own phone becomes a window onto context and motion the wall itself can't hold. Point a camera at the mural and the experience recognizes exactly where you're standing and what you're looking at, then brings the rest of the story forward.",
+    body2: "The geolocation side of this project has gone through a few lives. I started building it in Adobe Aero, which made early prototyping fast — until Adobe discontinued the platform partway through development. I rebuilt the geolocation pipeline in Unity, which gave me far more control over how the experience behaves in real-world GPS conditions. Now that vibe coding has entered the picture, I'm using it to write and iterate on the interaction logic itself — prompting, testing, and refining the geolocation triggers and AR behavior conversationally instead of hand-coding every piece from scratch."
+  },
+  'faculty-colloquium': {
+    tag: 'Research Talk',
+    title: 'Faculty Colloquium',
+    sections: [
+      {
+        heading: 'Overview',
+        html: `
+          <p class="overlay-desc">Washburn's Spring 2024 Faculty Colloquium built its semester around a single shared text, and asked each presenter to bring their own research into conversation with it. My talk paired two threads: a short augmented-reality piece built directly around the reading itself, covered here, and the AR conversion of the Brown v. Board of Education mural in Topeka that I was already developing, covered on its own page.</p>
+          <div class="research-media-pair">
+            <img class="research-media" src="${v('img/projects/faculty-colloquium-tts-cover.jpg')}" alt="Talking to Strangers: Anxieties of Citizenship Since Brown v. Board of Education, by Danielle Allen">
+            <p class="overlay-desc"><em>Talking to Strangers: Anxieties of Citizenship Since Brown v. Board of Education</em>, by the political theorist Danielle Allen (2004) — the shared reading the colloquium built its semester around, and the direct thematic link to the Brown v. Board mural work.</p>
+          </div>
+        `
+      },
+      {
+        heading: 'Theoretical Framing',
+        html: `
+          <p class="overlay-desc">The through-line of the talk was Thomas Hobbes: the state of nature, the "war of all against all," and the frontispiece of <em>Leviathan</em> — the engraving where a crowd of individual citizens composes the body of a single towering sovereign figure looking out over the land.</p>
+          <p class="overlay-desc">That image became a literal template for the AR interaction design I'd go on to use: many individual figures resolving into one shared form, read as a single unified body only from one chosen vantage point.</p>
+          <div class="research-media-row3">
+            <figure><img src="${v('img/projects/faculty-colloquium-hobbes.jpg')}" alt="Portrait of Thomas Hobbes"><figcaption>Thomas Hobbes</figcaption></figure>
+            <figure><img src="${v('img/projects/faculty-colloquium-leviathan-book.jpg')}" alt="Leviathan title page, 1651"><figcaption>Leviathan, 1651</figcaption></figure>
+            <figure><img src="${v('img/projects/faculty-colloquium-leviathan-illustration.jpg')}" alt="Leviathan frontispiece illustration"><figcaption>Frontispiece detail</figcaption></figure>
+          </div>
+        `
+      },
+      {
+        heading: 'Interpretation',
+        html: `
+          <p class="overlay-desc">For the reading-group piece, I redrew the Leviathan frontispiece itself — replacing its crown, sword, and sceptre with segregation-era signage and restraints — and used that redrawn page as the AR experience's own trackable image target.</p>
+          <div class="frontispiece-wrap">
+            <img class="research-media" src="${v('img/projects/faculty-colloquium-leviathan.jpg')}" alt="Frontispiece of Thomas Hobbes's Leviathan, 1651">
+            ${frontispieceHotspots()}
+          </div>
+          <p class="overlay-hint">Hover the engraving to read its iconography.</p>
+          <div class="magnify-wrap">
+            <img class="research-media" src="${v('img/projects/faculty-colloquium-original-drawing.jpg')}" alt="My redrawn Leviathan frontispiece, used as the AR image target">
+            <div class="magnify-lens"></div>
+          </div>
+          <p class="overlay-hint">Hover to zoom in on the drawing.</p>
+        `
+      },
+      {
+        heading: 'Technology',
+        html: `
+          <p class="overlay-desc">The toolchain went through a few lives. I started in Adobe Aero, which made early prototyping fast — until Adobe discontinued the platform partway through development. I rebuilt the pipeline in Unity for finer control, geolocation tracking in particular. Now that vibe coding has entered the picture, I'm using it to write and iterate on the interaction logic itself — prompting, testing, and refining triggers and AR behavior conversationally instead of hand-coding every piece from scratch.</p>
+          <p class="overlay-desc">To experience it, a visitor scans a QR code — or just follows a link — that opens the AR session right in the browser. It first asks to scan the surrounding space: Google's ARCore plugin uses that scan to identify exactly where you're standing, and once it has that fix, the AR animation itself starts to play.</p>
+          <div class="research-video-frame"><video src="${v('media/faculty-colloquium-tts-original.mp4')}" controls playsinline aria-label="Talking to Strangers — original recording"></video></div>
+          <div class="research-video-frame"><video src="${v('media/faculty-colloquium-tts-ar-recording.mp4')}" controls playsinline aria-label="Talking to Strangers — AR recording"></video></div>
+        `
+      }
+    ]
+  }
+};
+
+function renderResearch(r, id) {
+  const ids = Object.keys(research);
+  const idx = ids.indexOf(id);
+  const nextId = ids[(idx + 1) % ids.length];
+  const next = research[nextId];
+  overlayEyebrow.textContent = 'Artechumanity · Research';
+
+  const body = r.sections ? r.sections.map((s) => `<h3 class="research-section-head">${s.heading}</h3>${s.html}`).join('') : r.placeholder ? `
+      <p class="ph ph-line" style="width:95%"></p>
+      <p class="ph ph-line" style="width:88%"></p>
+      <p class="ph ph-line" style="width:60%"></p>
+      <div class="ph research-hero-img" aria-label="Image coming soon" style="margin-top:20px;"></div>
+  ` : `
+      <p class="overlay-desc">${r.body1}</p>
+      <div class="ph research-hero-img" aria-label="Image coming soon"></div>
+      <p class="overlay-desc">${r.body2}</p>
+      <div class="research-video-row">
+        <div class="ph research-video" aria-label="Video coming soon">
+          <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+        </div>
+        <div class="ph research-video" aria-label="Video coming soon">
+          <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+        </div>
+      </div>
+      <div class="research-image-row">
+        <div class="ph research-image" aria-label="Image coming soon"></div>
+        <div class="ph research-image" aria-label="Image coming soon"></div>
+      </div>
+  `;
+
+  overlayBody.innerHTML = `
+    <div class="research-body">
+      <p class="research-kicker">${r.tag}</p>
+      <h2 class="overlay-title research-title">${r.title}</h2>
+      ${body}
+      <button class="overlay-nav-btn next research-next" type="button" data-research-id="${nextId}">
+        <span><span class="overlay-nav-label">Next →</span><span class="overlay-nav-title">${next.title}</span></span>
+        <span class="ph research-next-thumb" aria-hidden="true"></span>
+      </button>
+    </div>
+  `;
+}
+
+function openResearch(id, push = true) {
+  const r = research[id];
+  if (!r) return;
+  renderResearch(r, id);
+  overlay.classList.add('is-open');
+  overlay.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  if (push && location.hash !== `#research-${id}`) history.pushState(null, '', `#research-${id}`);
+  lastFocused = document.activeElement;
+  $('overlayClose').focus();
+}
+
 function openWork(id, push = true) {
   const w = works.find((x) => x.id === id);
   if (!w) return;
@@ -267,7 +411,7 @@ function openWork(id, push = true) {
 function closeWork(fromHistory = false) {
   overlay.classList.remove('is-open');
   document.body.style.overflow = '';
-  if (!fromHistory && location.hash.startsWith('#work-')) history.replaceState(null, '', location.pathname + location.search);
+  if (!fromHistory && (location.hash.startsWith('#work-') || location.hash.startsWith('#research-'))) history.replaceState(null, '', location.pathname + location.search);
   if (lastFocused) lastFocused.focus();
 }
 
@@ -278,7 +422,11 @@ grid.addEventListener('click', (e) => {
 
 overlayBody.addEventListener('click', (e) => {
   const navBtn = e.target.closest('.overlay-nav-btn');
-  if (navBtn) { openWork(navBtn.dataset.id); return; }
+  if (navBtn) {
+    if (navBtn.dataset.researchId) openResearch(navBtn.dataset.researchId);
+    else openWork(navBtn.dataset.id);
+    return;
+  }
 
   const poster = e.target.closest('.video-poster');
   if (poster) {
@@ -289,15 +437,68 @@ overlayBody.addEventListener('click', (e) => {
   }
 });
 
+$('researchBrownMural').addEventListener('click', () => openResearch('brown-mural'));
+$('researchFacultyColloquium').addEventListener('click', () => openResearch('faculty-colloquium'));
+
+let activeFrontispieceWrap = null;
+document.addEventListener('mousemove', (e) => {
+  const hovered = (e.target.closest && e.target.closest('.frontispiece-wrap')) || null;
+  if (hovered !== activeFrontispieceWrap && activeFrontispieceWrap) {
+    activeFrontispieceWrap.querySelectorAll('.frontispiece-annot').forEach((a) => {
+      a.style.opacity = 0;
+      a.style.transform = `${a.dataset.tf} scale(.82)`;
+    });
+  }
+  activeFrontispieceWrap = hovered;
+  if (!hovered) return;
+  const rect = hovered.getBoundingClientRect();
+  const px = ((e.clientX - rect.left) / rect.width) * 100;
+  const py = ((e.clientY - rect.top) / rect.height) * 100;
+  const radius = Math.max(150, rect.width * 0.26);
+  const inner = radius * 0.45;
+  hovered.querySelectorAll('.frontispiece-annot').forEach((a) => {
+    const dx = ((px - parseFloat(a.dataset.x)) / 100) * rect.width;
+    const dy = ((py - parseFloat(a.dataset.y)) / 100) * rect.height;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    const t = dist <= inner ? 1 : Math.max(0, Math.min(1, 1 - (dist - inner) / (radius - inner)));
+    const eased = t * t * (3 - 2 * t);
+    a.style.opacity = eased;
+    a.style.transform = `${a.dataset.tf} scale(${(0.82 + 0.18 * eased).toFixed(3)})`;
+  });
+});
+
+const MAGNIFY_ZOOM = 2.4;
+document.addEventListener('mousemove', (e) => {
+  const wrap = e.target.closest && e.target.closest('.magnify-wrap');
+  if (!wrap) return;
+  const lens = wrap.querySelector('.magnify-lens');
+  const img = wrap.querySelector('img');
+  if (!lens || !img) return;
+  const rect = wrap.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  const size = lens.offsetWidth;
+  lens.style.left = `${x - size / 2}px`;
+  lens.style.top = `${y - size / 2}px`;
+  lens.style.backgroundImage = `url(${img.currentSrc || img.src})`;
+  lens.style.backgroundSize = `${rect.width * MAGNIFY_ZOOM}px ${rect.height * MAGNIFY_ZOOM}px`;
+  lens.style.backgroundPosition = `${-(x * MAGNIFY_ZOOM - size / 2)}px ${-(y * MAGNIFY_ZOOM - size / 2)}px`;
+});
+
 $('overlayClose').addEventListener('click', () => closeWork());
 overlay.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeWork(); });
 window.addEventListener('popstate', () => {
   const m = location.hash.match(/^#work-(.+)/);
-  if (m) openWork(m[1], false); else closeWork(true);
+  const rm = location.hash.match(/^#research-(.+)/);
+  if (m) openWork(m[1], false);
+  else if (rm) openResearch(rm[1], false);
+  else closeWork(true);
 });
 
 const initial = location.hash.match(/^#work-(.+)/);
+const initialResearch = location.hash.match(/^#research-(.+)/);
 if (initial) openWork(initial[1], false);
+else if (initialResearch) openResearch(initialResearch[1], false);
 
 // Scroll-reveal
 const revealTargets = document.querySelectorAll('.section-head, .work-tile, .about-grid > div');
