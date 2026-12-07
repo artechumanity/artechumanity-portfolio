@@ -296,7 +296,10 @@ const research = {
           <p class="overlay-desc">Washburn's Spring 2024 Faculty Colloquium built its semester around a single shared text, and asked each presenter to bring their own research into conversation with it. My talk paired two threads: a short augmented-reality piece built directly around the reading itself, covered here, and the AR conversion of the Brown v. Board of Education mural in Topeka that I was already developing, covered on its own page.</p>
           <div class="research-media-pair">
             <img class="research-media" src="${v('img/projects/faculty-colloquium-tts-cover.jpg')}" alt="Talking to Strangers: Anxieties of Citizenship Since Brown v. Board of Education, by Danielle Allen">
-            <p class="overlay-desc"><em>Talking to Strangers: Anxieties of Citizenship Since Brown v. Board of Education</em>, by the political theorist Danielle Allen (2004) — the shared reading the colloquium built its semester around, and the direct thematic link to the Brown v. Board mural work.</p>
+            <div>
+              <p class="overlay-desc"><em>Talking to Strangers: Anxieties of Citizenship Since Brown v. Board of Education</em>, by the political theorist Danielle Allen (2004) — the shared reading the colloquium built its semester around, and the direct thematic link to the Brown v. Board mural work.</p>
+              <p class="image-credit">Cover image: University of Chicago Press, 2004. Used here for identification/commentary.</p>
+            </div>
           </div>
         `
       },

@@ -232,8 +232,9 @@ section { padding: clamp(50px, 9vh, 110px) 0; border-top: 1px solid var(--line);
 .research-list { margin: 0 0 20px; padding-left: 20px; }
 .research-list li { margin-bottom: 8px; }
 .research-media-pair { display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: end; margin: 20px 0; }
-.research-media-pair img { width: 100%; border-radius: 6px; }
+.research-media-pair img { width: 100%; border-radius: 6px; margin: 0; }
 .research-media-pair p { margin: 0; font-size: 14px; line-height: 1.6; }
+.research-media-pair .image-credit { margin-top: 10px; font-size: 12px; color: var(--muted); }
 @media (max-width: 560px) { .research-media-pair { grid-template-columns: 1fr; } }
 .research-media-row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0; }
 @media (max-width: 640px) { .research-media-row3 { grid-template-columns: 1fr; } }
