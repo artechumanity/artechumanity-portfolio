@@ -284,6 +284,16 @@ const research = {
     tag: 'Augmented Reality',
     title: 'Brown v. Board of Education Mural',
     body1: "An augmented-reality layer built directly on top of a mural commemorating Brown v. Board of Education — anchored to its real-world location, so a visitor's own phone becomes a window onto context and motion the wall itself can't hold. Point a camera at the mural and the experience recognizes exactly where you're standing and what you're looking at, then brings the rest of the story forward.",
+    historyHtml: `
+      <p class="overlay-desc"><em>Brown v. Board of Education of Topeka</em>, 347 U.S. 483 (1954), was the U.S. Supreme Court case that struck down state laws establishing separate public schools for Black and white students, overturning the "separate but equal" doctrine of <em>Plessy v. Ferguson</em>. It consolidated five lawsuits from different states but carried the name of the Topeka plaintiffs — Oliver Brown and twelve other families, represented by the <a class="overlay-link" href="https://en.wikipedia.org/wiki/NAACP" target="_blank" rel="noopener">NAACP</a> with Thurgood Marshall arguing before the Court. The unanimous decision, delivered by Chief Justice Earl Warren on May 17, 1954, held that segregated schools were inherently unequal.</p>
+      <p class="overlay-desc">Topeka has since built a public memory around that history: the former Monroe Elementary School — one of the city's segregated Black elementary schools, and a site named in the original case — now operates as the Brown v. Board of Education National Historical Park. In 2018, a team of nearly thirty artists led by Michael Toombs painted a large public mural, "Brown v. Board Mural Project: Legacy & Vision," near the historic site to mark the case's legacy. That mural is what this AR piece is built on top of.</p>
+      <p class="overlay-desc overlay-links-label">Further reading:</p>
+      <ul class="overlay-links-list">
+        <li><a class="overlay-link" href="https://en.wikipedia.org/wiki/Brown_v._Board_of_Education" target="_blank" rel="noopener">Brown v. Board of Education — Wikipedia</a></li>
+        <li><a class="overlay-link" href="https://en.wikipedia.org/wiki/Brown_v._Board_of_Education_National_Historical_Park" target="_blank" rel="noopener">Brown v. Board of Education National Historical Park — Wikipedia</a></li>
+        <li><a class="overlay-link" href="https://www.nps.gov/brvb/learn/news/mural.htm" target="_blank" rel="noopener">Brown v. Board Mural Project: Legacy &amp; Vision — National Park Service</a></li>
+      </ul>
+    `,
     body2: "The geolocation side of this project runs on Adobe Aero together with Google's ARCore kit, which handles the geolocation tracking that anchors the animation to its real-world location. Now that vibe coding has entered the picture, I'm using it to write and iterate on the interaction logic itself — prompting, testing, and refining the geolocation triggers and AR behavior conversationally instead of hand-coding every piece from scratch."
   },
   'faculty-colloquium': {
@@ -360,6 +370,7 @@ function renderResearch(r, id) {
       <div class="ph research-hero-img" aria-label="Image coming soon" style="margin-top:20px;"></div>
   ` : `
       <p class="overlay-desc">${r.body1}</p>
+      ${r.historyHtml || ''}
       <div class="ph research-hero-img" aria-label="Image coming soon"></div>
       <p class="overlay-desc">${r.body2}</p>
       <div class="research-video-row">

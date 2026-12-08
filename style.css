@@ -376,6 +376,17 @@ section { padding: clamp(50px, 9vh, 110px) 0; border-top: 1px solid var(--line);
 .research-inline-link:focus-visible .research-inline-circle {
   background: #fff; color: var(--accent);
 }
+
+.overlay-links-label { font-weight: 700; margin-bottom: 8px; }
+.overlay-links-list { list-style: none; margin: 0 0 28px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.overlay-link {
+  color: var(--accent); font-weight: 600; text-decoration: none;
+  background-image: linear-gradient(var(--accent), var(--accent)); background-size: 0 1px;
+  background-position: 0 100%; background-repeat: no-repeat;
+  transition: background-size .25s ease;
+}
+.overlay-link:hover,
+.overlay-link:focus-visible { background-size: 100% 1px; }
 .overlay-nav-title { font: 700 17px/1.25 var(--display); }
 
 /* Footer */
