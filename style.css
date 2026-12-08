@@ -351,6 +351,31 @@ section { padding: clamp(50px, 9vh, 110px) 0; border-top: 1px solid var(--line);
 .research-next-thumb { display: block; width: 48px; height: 48px; border-radius: 4px; flex-shrink: 0; }
 .overlay-nav-btn span { display: flex; flex-direction: column; gap: 2px; }
 .overlay-nav-label { font: 700 11px/1 var(--text); text-transform: uppercase; letter-spacing: .06em; color: var(--on-night-soft); }
+
+.research-inline-link {
+  display: inline; border: none; background: none; padding: 0; margin: 0;
+  color: var(--accent); font: inherit; font-weight: 700; cursor: pointer;
+  text-decoration: none;
+}
+.research-inline-text {
+  background-image: linear-gradient(var(--accent), var(--accent)); background-size: 0 1px;
+  background-position: 0 100%; background-repeat: no-repeat;
+  transition: background-size .25s ease;
+}
+.research-inline-link:hover .research-inline-text,
+.research-inline-link:focus-visible .research-inline-text { background-size: 100% 1px; }
+
+.research-inline-circle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; margin-left: 6px; border-radius: 50%;
+  border: 1.5px solid var(--accent); background: var(--accent); color: #fff;
+  font-size: 12px; line-height: 1; vertical-align: middle;
+  transition: background .2s ease, color .2s ease;
+}
+.research-inline-link:hover .research-inline-circle,
+.research-inline-link:focus-visible .research-inline-circle {
+  background: #fff; color: var(--accent);
+}
 .overlay-nav-title { font: 700 17px/1.25 var(--display); }
 
 /* Footer */

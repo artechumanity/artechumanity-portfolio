@@ -284,7 +284,7 @@ const research = {
     tag: 'Augmented Reality',
     title: 'Brown v. Board of Education Mural',
     body1: "An augmented-reality layer built directly on top of a mural commemorating Brown v. Board of Education — anchored to its real-world location, so a visitor's own phone becomes a window onto context and motion the wall itself can't hold. Point a camera at the mural and the experience recognizes exactly where you're standing and what you're looking at, then brings the rest of the story forward.",
-    body2: "The geolocation side of this project has gone through a few lives. I started building it in Adobe Aero, which made early prototyping fast — until Adobe discontinued the platform partway through development. I rebuilt the geolocation pipeline in Unity, which gave me far more control over how the experience behaves in real-world GPS conditions. Now that vibe coding has entered the picture, I'm using it to write and iterate on the interaction logic itself — prompting, testing, and refining the geolocation triggers and AR behavior conversationally instead of hand-coding every piece from scratch."
+    body2: "The geolocation side of this project runs on Adobe Aero together with Google's ARCore kit, which handles the geolocation tracking that anchors the animation to its real-world location. Now that vibe coding has entered the picture, I'm using it to write and iterate on the interaction logic itself — prompting, testing, and refining the geolocation triggers and AR behavior conversationally instead of hand-coding every piece from scratch."
   },
   'faculty-colloquium': {
     tag: 'Research Talk',
@@ -293,7 +293,7 @@ const research = {
       {
         heading: 'Overview',
         html: `
-          <p class="overlay-desc">Washburn's Spring 2024 Faculty Colloquium built its semester around a single shared text, and asked each presenter to bring their own research into conversation with it. My talk paired two threads: a short augmented-reality piece built directly around the reading itself, covered here, and the AR conversion of the Brown v. Board of Education mural in Topeka that I was already developing, covered on its own page.</p>
+          <p class="overlay-desc">Washburn's Spring 2024 Faculty Colloquium built its semester around a single shared text, and asked each presenter to bring their own research into conversation with it. My talk paired two threads: a short augmented-reality piece built directly around the reading itself, covered here, and the AR conversion of the <a href="#research-brown-mural" class="research-inline-link" data-research-id="brown-mural"><span class="research-inline-text">Brown v. Board of Education mural in Topeka</span><span class="research-inline-circle" aria-hidden="true">→</span></a> that I was already developing.</p>
           <div class="research-media-pair">
             <img class="research-media" src="${v('img/projects/faculty-colloquium-tts-cover.jpg')}" alt="Talking to Strangers: Anxieties of Citizenship Since Brown v. Board of Education, by Danielle Allen">
             <div>
@@ -328,16 +328,18 @@ const research = {
             <img class="research-media" src="${v('img/projects/faculty-colloquium-original-drawing.jpg')}" alt="My redrawn Leviathan frontispiece, used as the AR image target">
             <div class="magnify-lens"></div>
           </div>
-          <p class="overlay-hint">Hover to zoom in on the drawing.</p>
+          <p class="overlay-hint">Hover to zoom in on the drawing, illustrated with Adobe Fresco.</p>
         `
       },
       {
         heading: 'Technology',
         html: `
-          <p class="overlay-desc">The toolchain went through a few lives. I started in Adobe Aero, which made early prototyping fast — until Adobe discontinued the platform partway through development. I rebuilt the pipeline in Unity for finer control, geolocation tracking in particular. Now that vibe coding has entered the picture, I'm using it to write and iterate on the interaction logic itself — prompting, testing, and refining triggers and AR behavior conversationally instead of hand-coding every piece from scratch.</p>
+          <p class="overlay-desc">The toolchain for this piece ran on Adobe Aero together with Google's ARCore kit, which handles the geolocation tracking that anchors the animation to its real-world location. Looking ahead, vibe coding is what I'll use to build and deploy a standalone mobile app for a wider series of <em>Talking to Strangers</em> AR/VR/XR experiences, opening the work up to the public.</p>
           <p class="overlay-desc">To experience it, a visitor scans a QR code — or just follows a link — that opens the AR session right in the browser. It first asks to scan the surrounding space: Google's ARCore plugin uses that scan to identify exactly where you're standing, and once it has that fix, the AR animation itself starts to play.</p>
+          <p class="overlay-desc">The AR display itself is roughly 20 meters wide and 10 meters tall — about 66 feet wide and 33 feet tall. In the AR recording below, comparing the animation's height against the building standing behind it gives a real sense of just how large the piece reads in person.</p>
           <div class="research-video-frame"><video src="${v('media/faculty-colloquium-tts-original.mp4')}" controls playsinline aria-label="Talking to Strangers — original recording"></video></div>
           <div class="research-video-frame"><video src="${v('media/faculty-colloquium-tts-ar-recording.mp4')}" controls playsinline aria-label="Talking to Strangers — AR recording"></video></div>
+          <p class="overlay-hint">This is done with Adobe Aero, ARCore by Google, and height roughly 20 meters by 10 meters (about 66 by 33 feet).</p>
         `
       }
     ]
@@ -428,6 +430,13 @@ overlayBody.addEventListener('click', (e) => {
   if (navBtn) {
     if (navBtn.dataset.researchId) openResearch(navBtn.dataset.researchId);
     else openWork(navBtn.dataset.id);
+    return;
+  }
+
+  const inlineLink = e.target.closest('.research-inline-link');
+  if (inlineLink && inlineLink.dataset.researchId) {
+    e.preventDefault();
+    openResearch(inlineLink.dataset.researchId);
     return;
   }
 
