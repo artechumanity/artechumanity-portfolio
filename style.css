@@ -165,6 +165,10 @@ section { padding: clamp(50px, 9vh, 110px) 0; border-top: 1px solid var(--line);
 .research-card .ph-line { height: 11px; }
 
 .archive-head { margin-top: 8px; }
+.archive-head:has(+ .archive-intro) { margin-bottom: 16px; }
+.archive-intro { max-width: 760px; margin: 0 0 36px; font: 500 clamp(17px, 1.8vw, 21px)/1.4 var(--text); color: var(--ink); }
+.archive-intro::before { content: '\201C'; color: var(--accent); font-size: 1.3em; margin-right: 0.15em; line-height: 0; }
+.archive-intro::after { content: '\201D'; color: var(--accent); font-size: 1.3em; line-height: 0; }
 
 /* Work grid — uniform catalog cards */
 .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 28px; }
