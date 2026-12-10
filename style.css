@@ -163,6 +163,7 @@ section { padding: clamp(50px, 9vh, 110px) 0; border-top: 1px solid var(--line);
 .research-arrow { color: var(--accent); }
 .research-card:hover .research-arrow .arrow-shaft { width: 22px; }
 .research-card .ph-line { height: 11px; }
+.research-desc { font: 400 15px/1.6 var(--text); color: var(--soft); margin: 0; }
 
 .archive-head { margin-top: 8px; }
 .archive-head:has(+ .archive-intro) { margin-bottom: 16px; }
