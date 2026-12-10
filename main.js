@@ -436,7 +436,25 @@ function renderResearch(r, id) {
       `}
   `;
 
+  const nav = `
+    <nav class="research-nav" aria-label="Research projects">
+      <p class="research-nav-head">Research</p>
+      <ul>
+        ${ids.map((rid) => `
+          <li>
+            <button class="research-nav-item${rid === id ? ' is-current' : ''}" type="button" data-research-id="${rid}"${rid === id ? ' aria-current="page"' : ''}>
+              <span class="research-nav-tag">${research[rid].tag}</span>
+              <span class="research-nav-title">${research[rid].title}</span>
+            </button>
+          </li>
+        `).join('')}
+      </ul>
+    </nav>
+  `;
+
   overlayBody.innerHTML = `
+    <div class="research-layout">
+    ${nav}
     <div class="research-body">
       <p class="research-kicker">${r.tag}</p>
       <h2 class="overlay-title research-title">${r.title}</h2>
@@ -446,19 +464,22 @@ function renderResearch(r, id) {
         <span class="ph research-next-thumb" aria-hidden="true"></span>
       </button>
     </div>
+    </div>
   `;
 }
 
-function openResearch(id, push = true) {
+function openResearch(id, push = true, fromNav = false) {
   const r = research[id];
   if (!r) return;
+  const wasOpen = overlay.classList.contains('is-open');
   renderResearch(r, id);
   overlay.classList.add('is-open');
   overlay.scrollTop = 0;
   document.body.style.overflow = 'hidden';
   if (push && location.hash !== `#research-${id}`) history.pushState(null, '', `#research-${id}`);
-  lastFocused = document.activeElement;
-  $('overlayClose').focus();
+  if (!wasOpen) lastFocused = document.activeElement;
+  if (fromNav) overlayBody.querySelector('.research-nav-item.is-current').focus();
+  else $('overlayClose').focus();
 }
 
 function openWork(id, push = true) {
@@ -486,6 +507,12 @@ grid.addEventListener('click', (e) => {
 });
 
 overlayBody.addEventListener('click', (e) => {
+  const researchNavItem = e.target.closest('.research-nav-item');
+  if (researchNavItem) {
+    if (!researchNavItem.classList.contains('is-current')) openResearch(researchNavItem.dataset.researchId, true, true);
+    return;
+  }
+
   const navBtn = e.target.closest('.overlay-nav-btn');
   if (navBtn) {
     if (navBtn.dataset.researchId) openResearch(navBtn.dataset.researchId);

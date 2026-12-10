@@ -207,6 +207,37 @@ section { padding: clamp(50px, 9vh, 110px) 0; border-top: 1px solid var(--line);
 
 /* Research case-study pages: single-column flow */
 .research-body { max-width: 760px; }
+.research-layout { display: grid; grid-template-columns: 220px minmax(0, 760px); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.research-nav { position: sticky; top: 100px; }
+.research-nav-head { font: 700 12px/1 var(--text); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 14px; }
+.research-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; border-left: 1px solid var(--line); }
+.research-nav-item {
+  display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: left; cursor: pointer;
+  background: none; border: none; border-left: 2px solid transparent; margin-left: -1px;
+  padding: 10px 0 10px 16px; color: var(--soft); transition: color .2s ease, border-color .2s ease;
+}
+.research-nav-item:hover { color: var(--ink); border-left-color: var(--line); }
+.research-nav-item.is-current { color: var(--ink); border-left-color: var(--accent); cursor: default; }
+.research-nav-item:focus { outline: none; }
+.research-nav-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.research-nav-tag { font: 700 11px/1 var(--text); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.research-nav-item.is-current .research-nav-tag { color: var(--accent); }
+.research-nav-title { font: 700 15px/1.3 var(--display); }
+@media (max-width: 900px) {
+  .research-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .research-nav { position: static; }
+  .research-nav-head { display: none; }
+  .research-nav ul { flex-direction: row; gap: 8px; border-left: none; overflow-x: auto; padding-bottom: 4px; }
+  .research-nav li { flex: 0 0 auto; }
+  .research-nav-item {
+    border: 1px solid var(--line); border-radius: 999px; margin: 0; padding: 9px 16px;
+    flex-direction: row; align-items: center; gap: 0; white-space: nowrap;
+  }
+  .research-nav-item:hover { border-color: var(--ink); }
+  .research-nav-item.is-current { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .research-nav-tag { display: none; }
+  .research-nav-title { font-size: 14px; }
+}
 .research-kicker { font: 700 12px/1 var(--text); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 0 0 14px; }
 .research-title { border-bottom: 1px solid rgba(0,0,0,.2); }
 .research-body .overlay-desc { margin-bottom: 28px; }
