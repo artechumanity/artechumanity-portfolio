@@ -287,13 +287,43 @@ const research = {
     historyHtml: `
       <p class="overlay-desc"><em>Brown v. Board of Education of Topeka</em>, 347 U.S. 483 (1954), was the U.S. Supreme Court case that struck down state laws establishing separate public schools for Black and white students, overturning the "separate but equal" doctrine of <em>Plessy v. Ferguson</em>. It consolidated five lawsuits from different states but carried the name of the Topeka plaintiffs — Oliver Brown and twelve other families, represented by the <a class="overlay-link" href="https://en.wikipedia.org/wiki/NAACP" target="_blank" rel="noopener">NAACP</a> with Thurgood Marshall arguing before the Court. The unanimous decision, delivered by Chief Justice Earl Warren on May 17, 1954, held that segregated schools were inherently unequal.</p>
       <p class="overlay-desc">Topeka has since built a public memory around that history: the former Monroe Elementary School — one of the city's segregated Black elementary schools, and a site named in the original case — now operates as the Brown v. Board of Education National Historical Park. In 2018, a team of nearly thirty artists led by Michael Toombs painted a large public mural, "Brown v. Board Mural Project: Legacy & Vision," near the historic site to mark the case's legacy. That mural is what this AR piece is built on top of.</p>
-      <p class="overlay-desc overlay-links-label">Further reading:</p>
-      <ul class="overlay-links-list">
-        <li><a class="overlay-link" href="https://en.wikipedia.org/wiki/Brown_v._Board_of_Education" target="_blank" rel="noopener">Brown v. Board of Education — Wikipedia</a></li>
-        <li><a class="overlay-link" href="https://en.wikipedia.org/wiki/Brown_v._Board_of_Education_National_Historical_Park" target="_blank" rel="noopener">Brown v. Board of Education National Historical Park — Wikipedia</a></li>
-        <li><a class="overlay-link" href="https://www.nps.gov/brvb/learn/news/mural.htm" target="_blank" rel="noopener">Brown v. Board Mural Project: Legacy &amp; Vision — National Park Service</a></li>
-      </ul>
+      <p class="overlay-desc">Using a public wall this way — as a deliberate vehicle for social and political commentary, aimed at everyone who passes by rather than a gallery audience — traces largely to the Mexican Muralism movement of the 1920s, a government-sponsored program born out of the Mexican Revolution. Diego Rivera, alongside David Alfaro Siqueiros and José Clemente Orozco, is credited as one of its founding figures, painting large-scale frescoes that put workers, Indigenous history, and political struggle on civic buildings for the public to see. That tradition of the mural as collective memory and civic statement is the direct ancestor of community mural projects like Topeka's.</p>
+      <div class="reading-card">
+        <span class="reading-tab">Further Reading</span>
+        <div class="reading-card-body">
+          <p class="reading-group-title">What is Brown v. Board of Education?</p>
+          <ul class="overlay-links-list">
+            <li><a class="overlay-link" href="https://en.wikipedia.org/wiki/Brown_v._Board_of_Education" target="_blank" rel="noopener">Brown v. Board of Education — Wikipedia</a></li>
+            <li><a class="overlay-link" href="https://en.wikipedia.org/wiki/Brown_v._Board_of_Education_National_Historical_Park" target="_blank" rel="noopener">Brown v. Board of Education National Historical Park — Wikipedia</a></li>
+            <li><a class="overlay-link" href="https://www.nps.gov/brvb/learn/news/mural.htm" target="_blank" rel="noopener">Brown v. Board Mural Project: Legacy &amp; Vision — National Park Service</a></li>
+          </ul>
+          <div class="reading-divider"></div>
+          <p class="reading-group-title">Where does the mural come from?</p>
+          <ul class="overlay-links-list">
+            <li><a class="overlay-link" href="https://en.wikipedia.org/wiki/Mexican_muralism" target="_blank" rel="noopener">Mexican Muralism — Wikipedia</a></li>
+            <li><a class="overlay-link" href="https://en.wikipedia.org/wiki/Diego_Rivera" target="_blank" rel="noopener">Diego Rivera — Wikipedia</a></li>
+          </ul>
+        </div>
+      </div>
     `,
+    heroImg: 'img/projects/brown-mural.jpg',
+    heroImgAlt: 'The Brown v. Board Mural in Topeka, Kansas: a purple wall with large painted faces, a rainbow globe, the words WE and TOPEKA, and the case citation 347 U.S. 483 (1954)',
+    heroCredit: 'Brown v. Board Mural Project: Legacy &amp; Vision (2018), Topeka, Kansas, led by Michael Toombs.',
+    video: 'media/brown-mural-united-we-stand-geo.mp4',
+    videoLabel: 'Brown v. Board mural AR piece — on-site geolocation screen recording',
+    videoCaption: "Pinned to the mural's real-world location with Adobe Aero and Google's ARCore geospatial tracking, then screen-recorded on site.",
+    images: [
+      {
+        src: 'img/projects/brown-mural-united-we-stand-detail.jpg',
+        alt: 'A painted wooden cut-out of a figure in a U.S. Army uniform jacket and an American-flag skirt, with the words United We Stand across a rainbow hem, mounted on the blue mural wall',
+        credit: 'Detail, Brown v. Board Mural Project: Legacy &amp; Vision (2018), Topeka, Kansas.'
+      },
+      {
+        video: 'media/brown-mural-united-we-stand.mp4',
+        alt: 'BvB United We Stand — animation of the United We Stand figure',
+        credit: 'The illustration and animation were done with Adobe Fresco.'
+      }
+    ],
     body2: "The geolocation side of this project runs on Adobe Aero together with Google's ARCore kit, which handles the geolocation tracking that anchors the animation to its real-world location. Now that vibe coding has entered the picture, I'm using it to write and iterate on the interaction logic itself — prompting, testing, and refining the geolocation triggers and AR behavior conversationally instead of hand-coding every piece from scratch."
   },
   'faculty-colloquium': {
@@ -371,20 +401,39 @@ function renderResearch(r, id) {
   ` : `
       <p class="overlay-desc">${r.body1}</p>
       ${r.historyHtml || ''}
-      <div class="ph research-hero-img" aria-label="Image coming soon"></div>
+      ${r.heroImg ? `
+        <div class="research-hero-img-wrap">
+          <img class="research-hero-img" src="${v(r.heroImg)}" alt="${r.heroImgAlt || ''}">
+          ${r.heroCredit ? `<p class="image-credit">${r.heroCredit}</p>` : ''}
+        </div>
+      ` : `<div class="ph research-hero-img" aria-label="Image coming soon"></div>`}
       <p class="overlay-desc">${r.body2}</p>
-      <div class="research-video-row">
-        <div class="ph research-video" aria-label="Video coming soon">
-          <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-        </div>
-        <div class="ph research-video" aria-label="Video coming soon">
-          <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-        </div>
+      <div class="research-image-row${r.images ? ' portrait' : ''}">
+        ${[0, 1].map((i) => {
+          const im = (r.images || [])[i];
+          return im ? `
+            <figure class="research-image-fig">
+              ${im.video
+                ? `<video class="research-image" src="${v(im.video)}" controls playsinline aria-label="${im.alt || ''}"></video>`
+                : `<img class="research-image" src="${v(im.src)}" alt="${im.alt || ''}">`}
+              ${im.credit ? `<p class="image-credit">${im.credit}</p>` : ''}
+            </figure>
+          ` : `<div class="ph research-image" aria-label="Image coming soon"></div>`;
+        }).join('')}
       </div>
-      <div class="research-image-row">
-        <div class="ph research-image" aria-label="Image coming soon"></div>
-        <div class="ph research-image" aria-label="Image coming soon"></div>
-      </div>
+      ${r.video ? `
+        <div class="research-video-frame"><video src="${v(r.video)}" controls playsinline aria-label="${r.videoLabel || ''}"></video></div>
+        ${r.videoCaption ? `<p class="overlay-hint">${r.videoCaption}</p>` : ''}
+      ` : `
+        <div class="research-video-row">
+          <div class="ph research-video" aria-label="Video coming soon">
+            <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+          </div>
+          <div class="ph research-video" aria-label="Video coming soon">
+            <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+          </div>
+        </div>
+      `}
   `;
 
   overlayBody.innerHTML = `
