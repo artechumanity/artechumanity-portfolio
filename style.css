@@ -166,10 +166,14 @@ section { padding: clamp(50px, 9vh, 110px) 0; border-top: 1px solid var(--line);
 .research-desc { font: 400 15px/1.6 var(--text); color: var(--soft); margin: 0; }
 
 .archive-head { margin-top: 8px; }
-.archive-head:has(+ .archive-intro) { margin-bottom: 16px; }
-.archive-intro { max-width: 760px; margin: 0 0 36px; font: 500 clamp(17px, 1.8vw, 21px)/1.4 var(--text); color: var(--ink); }
-.archive-intro::before { content: '\201C'; color: var(--accent); font-size: 1.3em; margin-right: 0.15em; line-height: 0; }
-.archive-intro::after { content: '\201D'; color: var(--accent); font-size: 1.3em; line-height: 0; }
+.section-head:has(+ .section-quote) { margin-bottom: 16px; }
+.section-quote { max-width: 960px; margin: 0 0 36px; }
+.section-quote-text { margin: 0; font: 500 clamp(17px, 1.8vw, 21px)/1.4 var(--text); color: var(--ink); }
+.section-quote-text::before { content: '\201C'; color: var(--accent); font-size: 1.3em; margin-right: 0.15em; line-height: 0; }
+.section-quote-text::after { content: '\201D'; color: var(--accent); font-size: 1.3em; line-height: 0; }
+.section-quote-cite { margin-top: 10px; font: 400 13px/1.5 var(--text); color: var(--soft); }
+.section-quote-cite a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.section-quote-cite a:hover, .section-quote-cite a:focus-visible { color: var(--accent); }
 
 /* Work grid — uniform catalog cards */
 .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 28px; }
