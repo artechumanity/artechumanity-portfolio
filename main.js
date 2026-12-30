@@ -10,7 +10,7 @@ const works = [
     medium: 'Logo, poster, booklet · medal design (Autodesk Fusion 360, Adobe Dimension)',
     cover: 'img/projects/adaptive-sports-festival-cover.jpg',
     gallery: ['img/projects/adaptive-sports-festival-1.jpg', 'img/projects/adaptive-sports-festival-2.jpg', 'img/projects/adaptive-sports-festival-3.jpg', 'img/projects/adaptive-sports-festival-4.jpg', 'img/projects/adaptive-sports-festival-5.jpg', 'img/projects/adaptive-sports-festival-6.jpg', 'img/projects/adaptive-sports-festival-7.jpg'],
-    description: "A unified sports festival inviting athletes with and without intellectual disabilities, built to celebrate Korean culture and its traditional sports and arts while fostering exchange with other cultures across North and South America. I led the full visual identity — logo, poster, and booklet — and designed the award medal, modeled in Fusion 360 and rendered in Adobe Dimension."
+    description: "A unified sports festival inviting athletes with and without disabilities, built to celebrate Korean culture and its traditional sports and arts while fostering exchange with other cultures across North and South America. I led the full visual identity — logo, poster, and booklet — and designed the award medal, modeled in Fusion 360 and rendered in Adobe Dimension."
   },
   {
     id: 'still-life',
