@@ -53,7 +53,10 @@ a { color: inherit; }
 .hero { padding: clamp(50px, 11vh, 120px) 0 0; overflow: hidden; }
 .hero .wrap { padding-bottom: clamp(40px, 7vh, 80px); }
 .hero-word {
-  font: 800 clamp(56px, 11vw, 168px)/0.9 var(--display);
+  /* Sized so the letters fill the page column exactly (7.76 = the word's inked width in ems, measured), and
+     centred; the nudge evens out the letter spacing and the side bearings of A and Y. */
+  font: 800 calc((min(100vw, var(--max)) - 2 * var(--pad)) / 7.76)/0.9 var(--display);
+  text-align: center; white-space: nowrap; transform: translateX(-.011em);
   letter-spacing: -.02em;
   margin: 0 0 28px;
   text-transform: uppercase;
@@ -71,7 +74,6 @@ a { color: inherit; }
 /* Phones */
 @media (max-width: 760px) { .hero-quote { line-height: 28px; } }
 /* The title is about 7.8em wide, so this always fits it between the side margins */
-@media (max-width: 520px) { .hero-word { font-size: calc((100vw - 2 * var(--pad)) / 7.9); } }
 /* Logo mark only: the name doesn't fit beside the menu (font-size 0 keeps it for screen readers) */
 @media (max-width: 480px) { .site-header .wordmark { font-size: 0; gap: 0; } .site-nav { gap: 24px; } }
 
