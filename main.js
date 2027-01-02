@@ -1,13 +1,59 @@
-const ASSET_V = 5; // bump this whenever an image file is replaced, to bust browser cache
+const ASSET_V = 8; // bump this whenever an image file is replaced, to bust browser cache
 const v = (src) => `${src}?v=${ASSET_V}`;
 
 const works = [
   {
     id: 'adaptive-sports-festival',
     title: 'The 1st Korean & American Adaptive Sports Festival',
+    titleHtml: 'The <em class="title-soft">1st</em> Korean &amp; American Adaptive Sports Festival',
     subtitle: 'Kansas City 2020',
     year: '2019',
     medium: 'Logo, poster, booklet · medal design (Autodesk Fusion 360, Adobe Dimension)',
+    story: {
+      eyebrow: 'The Festival',
+      heading: 'A first for Korean American adaptive sports',
+      lead: 'The 1st K-Friends Adaptive Sports Festival brought athletes with disabilities from Korean American communities to the Kansas City area for two days of competition, ceremony, and celebration. Organized by the Korean Para Sports Association of U.S.A. and supported by the Korea Paralympic Committee, the Overseas Koreans Foundation, and the Seoul Sports Association for the Differently Abled, it was the first national gathering of its kind. First planned for the summer of 2020 and postponed by the pandemic, it finally opened on June 17, 2022.',
+      facts: [
+        ['June 17–18, 2022', 'Two days, with opening and closing ceremonies'],
+        ['19 sports', '9 official, 5 demonstration, 5 family'],
+        ['6 venues', 'Across Kansas and Missouri'],
+        ['Ages 6 to 70+', 'Student, adult, and senior divisions'],
+        ['5 disability groups', 'Physical, neurological, intellectual, visual, hearing']
+      ],
+      columns: [
+        ['Open to everyone', 'Athletes competed across five groups: physical disabilities, cerebral palsy and brain injuries, intellectual disabilities including autism and Down syndrome, and visual and hearing impairments. Unified events paired an athlete with a disability and one without in doubles, relays, and team play, non-Korean athletes joined through team events, and family events let parents, siblings, and children compete side by side.'],
+        ['Korean culture on the field', 'Next to swimming, taekwondo, golf, track, table tennis, bowling, tennis, and boccia, the official program included hangung, a Korean target game that draws on traditional archery and arrow throwing. The festival opened with a painting exhibition, a harmonica ensemble, a bibimbap tasting, a marching band, and a torch lighting, making it as much a cultural celebration as a competition.'],
+        ['Why the identity mattered', 'A first edition has no look to inherit, so the identity had to introduce the festival itself. It needed to read at a glance in both Korean and English and to speak at once to athletes, families, volunteers, and sponsors. The logo, poster, bilingual booklet, stationery, and medals gave one clear, welcoming voice to an event spread over six venues and two days, and the medal became the piece each athlete carried home.']
+      ],
+      photosTitle: 'From the festival',
+      photosCredit: 'Photographs by Wonjae Lee',
+      photoDir: 'img/projects/asf-photos/asf-',
+      photoGroups: [
+        ['Arrival and check-in', 1, 3],
+        ['Team entrance', 4, 15],
+        ['Opening ceremony and torch lighting', 16, 26],
+        ['Competition', 27, 32],
+        ['Medal ceremonies', 33, 36]
+      ],
+      featured: [4, 11, 26, 30, 32, 34],
+      source: 'Event details translated from the official guidelines, <em>Event Information, Registration, Regulations and Rules for the 1st K-Friends Adaptive Sports Festival</em>, Korean Para Sports Association of U.S.A., 2022.'
+    },
+    note: 'Parts of the identity system were designed but never produced: a revised budget narrowed the scope, and COVID-19 later disrupted manufacturing.',
+    links: [
+      {
+        label: 'Online Booklet',
+        items: [
+          { text: 'English', url: 'https://indd.adobe.com/view/126da889-34e2-4478-a857-7d0b661272e0' },
+          { text: 'Korean', url: 'https://indd.adobe.com/view/d3a9771a-7955-4ff0-aa33-2da817bea58b' }
+        ]
+      },
+      {
+        label: 'In the News',
+        items: [
+          { text: 'KSHB 41 News', url: 'https://www.kshb.com/news/local-news/korea-parasports-association-of-usa-hosts-inaugural-paralympic-games-in-kc-metro' }
+        ]
+      }
+    ],
     cover: 'img/projects/adaptive-sports-festival-cover.jpg',
     gallery: ['img/projects/adaptive-sports-festival-1.jpg', 'img/projects/adaptive-sports-festival-2.jpg', 'img/projects/adaptive-sports-festival-3.jpg', 'img/projects/adaptive-sports-festival-4.jpg', 'img/projects/adaptive-sports-festival-5.jpg', 'img/projects/adaptive-sports-festival-6.jpg', 'img/projects/adaptive-sports-festival-7.jpg'],
     description: "A unified sports festival inviting athletes with and without disabilities, built to celebrate Korean culture and its traditional sports and arts while fostering exchange with other cultures across North and South America. I led the full visual identity — logo, poster, and booklet — and designed the award medal, modeled in Fusion 360 and rendered in Adobe Dimension."
@@ -92,7 +138,7 @@ const works = [
     tone: 'dark',
     cover: 'img/projects/solite-cover.jpg',
     gallery: ['img/projects/solite-1.jpg', 'img/projects/solite-2.jpg', 'img/projects/solite-3.jpg', 'img/projects/solite-4.jpg', 'img/projects/solite-5.jpg'],
-    description: "A solar-powered sculpture built for Fall In… Art and Sol, a month-long arts festival in Michigan's Great Lakes Bay Region that installed twenty solar sculptures by international artists across the region. Solite takes its diagonals from the geometry of downtown Bay City's buildings and the canvas of its sail ships, charging by day and lighting its cut-outs by night."
+    description: "A solar-powered sculpture built for <a class=\"desc-link\" href=\"https://gogreatlakesbay.blogspot.com/2013/09/fall-in-art-and-sol-celebration.html\" target=\"_blank\" rel=\"noopener\">Fall In… Art and Sol ↗</a>, a month-long arts festival in Michigan's Great Lakes Bay Region that installed twenty solar sculptures by international artists across the region. Solite takes its diagonals from the geometry of downtown Bay City's buildings and the canvas of its sail ships, charging by day and lighting its cut-outs by night."
   },
   {
     id: 'the-head',
@@ -230,15 +276,18 @@ function renderWork(w) {
         ${w.gallery.length ? `<div class="overlay-gallery${w.galleryGrid ? ' is-grid' : ''}${w.gallerySpans ? ' is-spans' : ''}">${w.gallery.map((src, i) => `<img src="${v(src)}" alt="${w.title} detail" loading="lazy"${w.gallerySpans ? ` style="grid-column: span ${w.gallerySpans[i]}"` : ''}>`).join('')}</div>` : ''}
       </div>
       <aside class="overlay-aside${toneClass}" ${aside}>
-        <h2 class="overlay-title">${w.title}</h2>
+        <h2 class="overlay-title">${w.titleHtml || w.title}</h2>
         ${w.subtitle ? `<p class="overlay-sub">${w.subtitle}</p>` : ''}
         <p class="overlay-desc">${w.description}</p>
         <dl class="overlay-meta">
           <dt>Year</dt><dd>${w.year}</dd>
           <dt>Medium</dt><dd>${w.medium}</dd>
+          ${(w.links || []).map(g => `<dt>${g.label}</dt><dd class="overlay-meta-links">${g.items.map(l => `<a class="overlay-link" href="${l.url}" target="_blank" rel="noopener">${l.text} ↗</a>`).join('')}</dd>`).join('')}
         </dl>
+        ${w.note ? `<p class="overlay-note"><strong>Note</strong> ${w.note}</p>` : ''}
       </aside>
     </div>
+    ${w.story ? storyHTML(w) : ''}
     <div class="overlay-nav">
       <button class="overlay-nav-btn prev" type="button" data-id="${prev.id}">
         <img src="${v(prev.cover)}" alt="" loading="lazy">
@@ -507,6 +556,10 @@ grid.addEventListener('click', (e) => {
 });
 
 overlayBody.addEventListener('click', (e) => {
+  const storyPhoto = e.target.closest('.story-photo');
+  if (storyPhoto) { openLightbox(+storyPhoto.dataset.photo, storyPhoto); return; }
+  if (e.target.closest('.story-more')) { openPhotoSheet(); return; }
+
   const researchNavItem = e.target.closest('.research-nav-item');
   if (researchNavItem) {
     if (!researchNavItem.classList.contains('is-current')) openResearch(researchNavItem.dataset.researchId, true, true);
@@ -583,6 +636,140 @@ document.addEventListener('mousemove', (e) => {
   lens.style.backgroundSize = `${rect.width * MAGNIFY_ZOOM}px ${rect.height * MAGNIFY_ZOOM}px`;
   lens.style.backgroundPosition = `${-(x * MAGNIFY_ZOOM - size / 2)}px ${-(y * MAGNIFY_ZOOM - size / 2)}px`;
 });
+
+
+function storyPhotos(w) {
+  const st = w.story;
+  const list = [];
+  st.photoGroups.forEach(([group, from, to]) => {
+    for (let n = from; n <= to; n++) {
+      const id = String(n).padStart(2, '0');
+      list.push({ n, group, src: `${st.photoDir}${id}.jpg`, thumb: `${st.photoDir}${id}-sm.jpg`, alt: `${group}, ${w.title}` });
+    }
+  });
+  return list;
+}
+
+function storyHTML(w) {
+  const st = w.story;
+  const all = storyPhotos(w);
+  storyState.photos = all;
+  storyState.title = st.photosTitle;
+  const tile = (p) => `<button class="story-photo" type="button" data-photo="${all.indexOf(p)}" aria-label="Open photo: ${p.group}"><img src="${v(p.thumb)}" alt="${p.alt}" loading="lazy"></button>`;
+  const featured = st.featured.map((n) => all.find((p) => p.n === n)).filter(Boolean);
+  return `
+    <section class="story">
+      <p class="story-eyebrow">${st.eyebrow}</p>
+      <h3 class="story-heading">${st.heading}</h3>
+      <p class="story-lead">${st.lead}</p>
+      <dl class="story-facts">${st.facts.map(([big, small]) => `<div><dt>${big}</dt><dd>${small}</dd></div>`).join('')}</dl>
+      <div class="story-cols">${st.columns.map(([h, t]) => `<div><h4>${h}</h4><p>${t}</p></div>`).join('')}</div>
+      <div class="story-photos-head"><h4>${st.photosTitle}</h4><span>${st.photosCredit}</span></div>
+      <div class="story-photos">${featured.map(tile).join('')}</div>
+      <button class="story-more" type="button">See all ${all.length} photos <span aria-hidden="true">→</span></button>
+      <p class="story-source">${st.source}</p>
+    </section>`;
+}
+
+const storyState = { photos: [], title: '' };
+
+/* "See all" photo sheet: every photo, grouped in event order */
+const photoSheet = document.createElement('div');
+photoSheet.className = 'photo-sheet';
+photoSheet.setAttribute('role', 'dialog');
+photoSheet.setAttribute('aria-modal', 'true');
+photoSheet.setAttribute('aria-label', 'All photos');
+document.body.appendChild(photoSheet);
+function openPhotoSheet() {
+  const groups = [];
+  storyState.photos.forEach((p, i) => {
+    let g = groups.find((x) => x.name === p.group);
+    if (!g) groups.push(g = { name: p.group, items: [] });
+    g.items.push({ p, i });
+  });
+  photoSheet.innerHTML = `
+    <div class="photo-sheet-bar">
+      <span class="photo-sheet-title">${storyState.title} · ${storyState.photos.length} photos</span>
+      <button class="overlay-close photo-sheet-close" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="photo-sheet-body">
+      ${groups.map((g) => `
+        <div class="photo-sheet-group">
+          <h4>${g.name}</h4>
+          <div class="photo-sheet-grid">${g.items.map(({ p, i }) => `<button class="story-photo" type="button" data-photo="${i}" aria-label="Open photo ${i + 1}: ${p.group}"><img src="${v(p.thumb)}" alt="${p.alt}" loading="lazy"></button>`).join('')}</div>
+        </div>`).join('')}
+    </div>`;
+  photoSheet.classList.add('is-open');
+  photoSheet.scrollTop = 0;
+  photoSheet.querySelector('.photo-sheet-close').focus();
+}
+function closePhotoSheet() {
+  photoSheet.classList.remove('is-open');
+  const more = overlayBody.querySelector('.story-more');
+  if (more) more.focus();
+}
+photoSheet.addEventListener('click', (e) => {
+  if (e.target.closest('.photo-sheet-close')) { closePhotoSheet(); return; }
+  const btn = e.target.closest('.story-photo');
+  if (btn) openLightbox(+btn.dataset.photo, btn);
+});
+
+/* Full-screen photo viewer for story photographs */
+const lightbox = document.createElement('div');
+lightbox.className = 'lightbox';
+lightbox.setAttribute('role', 'dialog');
+lightbox.setAttribute('aria-modal', 'true');
+lightbox.setAttribute('aria-label', 'Photo viewer');
+lightbox.innerHTML = `
+  <button class="lightbox-close" type="button" aria-label="Close">×</button>
+  <button class="lightbox-prev" type="button" aria-label="Previous photo">←</button>
+  <figure class="lightbox-figure"><img alt=""><figcaption></figcaption></figure>
+  <button class="lightbox-next" type="button" aria-label="Next photo">→</button>`;
+document.body.appendChild(lightbox);
+let lbIndex = 0;
+let lbReturn = null;
+function showLightbox(i) {
+  const list = storyState.photos;
+  lbIndex = (i + list.length) % list.length;
+  const p = list[lbIndex];
+  const img = lightbox.querySelector('img');
+  img.src = v(p.src);
+  img.alt = p.alt;
+  lightbox.querySelector('figcaption').textContent = `${p.group} · ${lbIndex + 1} / ${list.length}`;
+  [lbIndex - 1, lbIndex + 1].forEach((k) => { const q = list[(k + list.length) % list.length]; if (q) new Image().src = v(q.src); });
+}
+function openLightbox(i, from) {
+  lbReturn = from || null;
+  showLightbox(i);
+  lightbox.classList.add('is-open');
+  lightbox.querySelector('.lightbox-close').focus();
+}
+function closeLightbox() {
+  lightbox.classList.remove('is-open');
+  if (lbReturn) lbReturn.focus();
+}
+let lbTouchX = null;
+lightbox.addEventListener('touchstart', (e) => { lbTouchX = e.touches[0].clientX; }, { passive: true });
+lightbox.addEventListener('touchend', (e) => {
+  if (lbTouchX === null) return;
+  const dx = e.changedTouches[0].clientX - lbTouchX;
+  lbTouchX = null;
+  if (Math.abs(dx) > 40) showLightbox(lbIndex + (dx < 0 ? 1 : -1));
+});
+lightbox.addEventListener('click', (e) => {
+  if (e.target.closest('.lightbox-prev')) showLightbox(lbIndex - 1);
+  else if (e.target.closest('.lightbox-next')) showLightbox(lbIndex + 1);
+  else if (e.target.closest('.lightbox-close') || !e.target.closest('.lightbox-figure img')) closeLightbox();
+});
+document.addEventListener('keydown', (e) => {
+  if (!lightbox.classList.contains('is-open')) {
+    if (photoSheet.classList.contains('is-open') && e.key === 'Escape') { e.stopPropagation(); closePhotoSheet(); }
+    return;
+  }
+  if (e.key === 'Escape') { e.stopPropagation(); closeLightbox(); }
+  else if (e.key === 'ArrowLeft') showLightbox(lbIndex - 1);
+  else if (e.key === 'ArrowRight') showLightbox(lbIndex + 1);
+}, true);
 
 $('overlayClose').addEventListener('click', () => closeWork());
 overlay.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeWork(); });
